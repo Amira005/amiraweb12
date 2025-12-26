@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Snack Shop</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fff0f5;
+  margin: 0;
+  color: #333;
+}
+
+header {
+  background: #ff99cc;
+  padding: 15px;
+  text-align: center;
+  color: white;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav button {
+  background: white;
+  border: none;
+  padding: 8px 15px;
+  margin: 5px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+  display: none;
+}
+
+.container.active {
+  display: block;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain; /* чтобы картинка не обрезалась */
+  border-radius: 10px;
+}
+
+.btn {
+  margin-top: 10px;
+  background: #ff66a3;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.disabled {
+  background: gray;
+  cursor: not-allowed;
+}
+
+footer {
+  margin-top: 30px;
+  background: #ff99cc;
+  text-align: center;
+  padding: 15px;
+  color: white;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-top: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  K-Snack Shop — Корейские вкусняшки 🍜✨
+  <nav>
+    <button onclick="showTab('shop')">Товары</button>
+    <button onclick="showTab('about')">О нас</button>
+    <button onclick="showTab('cart')">Корзина 🛒 (<span id="cart-count">0</span>)</button>
+  </nav>
+</header>
+
+<!-- ТОВАРЫ -->
+<div class="container active" id="shop">
+  <h2>Наши товары</h2>
+  <div class="products">
+
+    <div class="card">
+      <img src="image1/ramen.jpg" alt="Рамен">
+      <h3>Рамен</h3>
+      <p>Цена: 150 сом</p>
+      <button class="btn" onclick="addToCart('Рамен',150)">Купить</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/kimbap.jpg" alt="Кимпаб">
+      <h3>Кимпаб</h3>
+      <p>Цена: 200 сом</p>
+      <button class="btn" onclick="addToCart('Кимпаб',200)">Купить</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/soju.jpg" alt="Соджу">
+      <h3>Соджу</h3>
+      <p>Цена: 350 сом (18+)</p>
+      <button class="btn disabled">Недоступно</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/chips.jpg" alt="Чипсы">
+      <h3>Чипсы</h3>
+      <p>Цена: 120 сом</p>
+      <button class="btn" onclick="addToCart('Чипсы',120)">Купить</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/banana-milk.jpg" alt="Банановое молоко">
+      <h3>Банановое молоко</h3>
+      <p>Цена: 90 сом</p>
+      <button class="btn" onclick="addToCart('Банановое молоко',90)">Купить</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/marmalade.jpg" alt="Мармелад">
+      <h3>Мармелад</h3>
+      <p>Цена: 80 сом</p>
+      <button class="btn" onclick="addToCart('Мармелад',80)">Купить</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/ttok.jpg" alt="Тток">
+      <h3>Тток</h3>
+      <p>Цена: 150 сом</p>
+      <button class="btn" onclick="addToCart('Тток',150)">Купить</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/corn-icecream.jpg" alt="Кукурузное мороженое">
+      <h3>Кукурузное мороженое</h3>
+      <p>Цена: 100 сом</p>
+      <button class="btn" onclick="addToCart('Кукурузное мороженое',100)">Купить</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/soda.jpg" alt="Газированные напитки">
+      <h3>Газированные напитки</h3>
+      <p>Цена: 80 сом</p>
+      <button class="btn" onclick="addToCart('Газированные напитки',80)">Купить</button>
+    </div>
+
+    <div class="card">
+      <img src="image1/tteokbokki.jpg" alt="Токпокки">
+      <h3>Токпокки</h3>
+      <p>Цена: 130 сом</p>
+      <button class="btn" onclick="addToCart('Токпокки',130)">Купить</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- О НАС -->
+<div class="container" id="about">
+  <h2>О нас 🇰🇷</h2>
+  <p>
+    K-Snack Shop — это онлайн-магазин, где вы можете найти самые популярные корейские сладости, снеки и напитки.
+    Мы стараемся выбирать только качественные продукты, которые порадуют вас вкусом и свежестью.
+  </p>
+  <p>
+    Мы любим корейскую культуру, доносим её через еду и хотим, чтобы каждый мог почувствовать настоящий вкус Кореи у себя дома.
+    В нашем магазине вы найдете рамен, кимпаб, тток, банановое молоко, чипсы и многое другое.
+  </p>
+  <p>
+    Наша цель — сделать покупки удобными, безопасными и приятными. Мы ценим каждого клиента и всегда рады обратной связи.
+    Добро пожаловать в мир корейских вкусняшек! 💖
+  </p>
+</div>
+
+<!-- КОРЗИНА -->
+<div class="container" id="cart">
+  <h2>Корзина</h2>
+  <ul id="cart-items"></ul>
+  <p><strong>Итого:</strong> <span id="total">0</span> сом</p>
+
+  <h3>Оформление заказа</h3>
+  <form id="order-form">
+    <label>Имя:</label><br>
+    <input type="text" id="customer-name" required><br><br>
+
+    <label>Телефон:</label><br>
+    <input type="tel" id="customer-phone" required><br><br>
+
+    <label>Адрес:</label><br>
+    <textarea id="customer-address" rows="3" required></textarea><br><br>
+
+    <button type="submit" class="btn">Подтвердить заказ</button>
+  </form>
+</div>
+
+<footer>© 2025 K-Snack Shop 💖</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function showTab(id) {
+  document.querySelectorAll('.container').forEach(div => {
+    div.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  total += price;
+  updateCart();
+  alert(name + " добавлен в корзину!");
+}
+
+function updateCart() {
+  document.getElementById('cart-count').innerText = cart.length;
+  document.getElementById('total').innerText = total;
+
+  const list = document.getElementById('cart-items');
+  list.innerHTML = "";
+  cart.forEach(item => {
+    const li = document.createElement('li');
+    li.innerText = `${item.name} — ${item.price} сом`;
+    list.appendChild(li);
+  });
+}
+
+// Обработка формы заказа
+const orderForm = document.getElementById('order-form');
+orderForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  if(cart.length === 0) {
+    alert("Корзина пуста!");
+    return;
+  }
+
+  const name = document.getElementById('customer-name').value;
+  const phone = document.getElementById('customer-phone').value;
+  const address = document.getElementById('customer-address').value;
+
+  alert(`Спасибо за заказ, ${name}!\nТелефон: ${phone}\nАдрес: ${address}\nИтого: ${total} сом`);
+
+  cart = [];
+  total = 0;
+  updateCart();
+  orderForm.reset();
+});
+</script>
+
+</body>
+</html>
